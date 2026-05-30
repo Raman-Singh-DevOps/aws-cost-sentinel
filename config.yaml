@@ -1,0 +1,30 @@
+accounts:
+  - name: production
+    role_arn: arn:aws:iam::111111111111:role/CostBot-CrossAccount-Role
+  - name: staging
+    role_arn: arn:aws:iam::222222222222:role/CostBot-CrossAccount-Role
+  - name: default
+    display_name: MyAccount
+
+anomaly:
+  rolling_window_days: 14          # baseline window
+  z_score_threshold: 2.0           # flag if cost deviates 2+ std devs from mean
+  min_cost_threshold: 1.0          # ignore services below $1/day
+  min_impact_percent: 5.0          # anomaly must account for ≥5% of total bill change
+  day_over_day_pct_threshold: 30.0 # flag if service grew >30% vs previous day
+  absolute_spike_threshold: 10.0   # flag if service grew >$10 vs previous day
+
+schedule:
+  daily_report_time: "10:00"       # runs every day at this time
+  timezone: "Asia/Kolkata"         # change to your timezone
+
+telegram:
+  enabled: false
+
+email:
+  enabled: true
+  provider: "ses"
+  ses_region: "ap-southeast-1"
+  sender: "your-email@example.com"
+  recipients:
+    - "your-email@example.com"

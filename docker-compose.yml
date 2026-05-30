@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  aws-cost-bot:
+    build: .
+    container_name: aws-cost-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data        # persist daily snapshots
+      - ./logs:/app/logs        # persist logs
+      - ~/.aws:/root/.aws:ro    # AWS credentials (read-only)
